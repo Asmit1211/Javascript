@@ -6,7 +6,7 @@ var FilteredArr = [];
 
 for (var i = 0; i < Array1.length; i++) {
   if (Array1[i] % 2 !== 0) {
-    Array2.push(Array1[i]); // Used to skip the current iteration of a loop
+    FilteredArr.push(Array1[i]); // Used to skip the current iteration of a loop
   } // return b; return;  Only allowed inside a function   // break;   Used to stop a loop
 }
 
