@@ -4,10 +4,10 @@ var numbers = [
 ];
 var FilteredArr = [];
 
-for (var i = 0; i < Array1.length; i++) {
-  if (Array1[i] % 2 !== 0) {
-    FilteredArr.push(Array1[i]); // Used to skip the current iteration of a loop
+for (var i = 0; i < numbers.length; i++) {
+  if (numbers[i] % 2 !== 0) {
+    FilteredArr.push(numbers[i]); // Used to skip the current iteration of a loop
   } // return b; return;  Only allowed inside a function   // break;   Used to stop a loop
 }
 
-console.log(` odd numbers in array: ${Array2}`);
+console.log(` odd numbers in array: ${FilteredArr}`);
