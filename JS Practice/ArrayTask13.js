@@ -1,3 +1,4 @@
+//Given an array of numbers and a target sum, find all pairs of elements whose sum equals the target.
 const numbers = [2, 4, 3, 5, 7, 8, 1, 8];
 const target = 9;
 
