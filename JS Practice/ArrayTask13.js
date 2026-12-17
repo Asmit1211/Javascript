@@ -35,3 +35,8 @@ for (let i = 0; i < pairs.length; i++) {
   }
 }
 // console.log(uniquePairs);
+
+
+
+
+//NOTE : At first youll not understand the logic of the inner loop, but after you read the whole code and write the dryrun on paper youll understand it. the inner loop is checking if the current pair is already in uniquePairs, if it is we will set isDuplicate to true and break out of the inner loop. if it is not we will push the current pair into uniquePairs.
