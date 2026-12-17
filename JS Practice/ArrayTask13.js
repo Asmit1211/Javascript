@@ -13,4 +13,25 @@ for (let i = 0; i < numbers.length; i++) {
   }
 }
 
-// now we have to remove the duplicate pairs from the pairs array, such as [2, 7] and [7, 2] are the same pair. but heres the twist we are not allowed to use sets.
+console.log(pairs);
+
+// now we have to remove the duplicate pairs from the pairs array, such as [2, 7] and [7, 2] are the same pair. but heres the twist we are not allowed to use sets. we cant use .sort method either. we can only use loops and if statements to remove the duplicates.
+console.log(uniquePairs.length);
+for (let i = 0; i < pairs.length; i++) {
+  let isDuplicate = false;
+  for (let j = 0; j < uniquePairs.length; j++) { // on 1st iteration the inner loop will not run because uniquePairs is empty, so we will push the first pair into uniquePairs. on the 2nd iteration we will check if the current pair is already in uniquePairs, if it is we will set isDuplicate to true and break out of the inner loop. if it is not we will push the current pair into uniquePairs.
+    if (
+      (pairs[i][0] === uniquePairs[j][0] &&
+        pairs[i][1] === uniquePairs[j][1]) ||
+      (pairs[i][0] === uniquePairs[j][1] && pairs[i][1] === uniquePairs[j][0])
+    ) {
+      isDuplicate = true;
+      break;
+    }
+    console.log(pairs[i][0]);
+  }
+  if (!isDuplicate) {
+    uniquePairs.push(pairs[i]);
+  }
+}
+// console.log(uniquePairs);
