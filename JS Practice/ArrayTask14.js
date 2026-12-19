@@ -1,31 +1,46 @@
 // Day 14 – Find the Intersection of Two Arrays
 // Given two arrays, find the elements that are present in both arrays.
 
-const arr1 = [1, 2, 3, 4, 5, 6];
+
+// Day 14 – Find the Intersection of Two Arrays
+// Find common elements without duplicates.
+
+const arr1 = [1, 2, 3, 4, 5, 6, 9, 6, 1];
 const arr2 = [4, 5, 6, 7, 8, 9];
 
 const result = [];
 
-// Outer loop picks each element from arr1
+// Pick each element from arr1
 for (let i = 0; i < arr1.length; i++) {
 
-  // Inner loop compares it with every element of arr2
+  let isCommon = false;
+
+  // Check whether the current element exists in arr2
   for (let j = 0; j < arr2.length; j++) {
-
-    // Check if both elements are equal
     if (arr1[i] === arr2[j]) {
-
-      // Store the common element in result
-      result.push(arr1[i]);
-
-      // Stop inner loop after finding a match
+      isCommon = true;
       break;
+    }
+  }
+
+  // Only check duplicates if the element is common
+  if (isCommon) {
+
+    let isDuplicate = false;
+
+    // Check whether the element already exists in result
+    for (let k = 0; k < result.length; k++) {
+      if (result[k] === arr1[i]) {
+        isDuplicate = true;
+        break;
+      }
+    }
+
+    // Add only if it is not already present
+    if (!isDuplicate) {
+      result.push(arr1[i]);
     }
   }
 }
 
-// Print all common elements
-console.log(result); // [4, 5, 6]
-
-
-// Author: Asmit Anna
+console.log(result); // [4, 5, 6, 9]
