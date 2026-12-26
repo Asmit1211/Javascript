@@ -82,3 +82,25 @@ Learning Points:
 4. **Efficiency Considerations**: While this method works, it has a time complexity of O(n^2) due to the nested loops. For larger arrays, more efficient methods (like using a Set or filtering) may be preferable.
 
 */
+
+
+
+
+
+//Optimize approach: Hashmap 
+
+const arr = [1, 2, 3, 1, 2];
+
+const seen = {};
+const unique = [];
+
+for (let i = 0; i < arr.length; i++) {
+
+  if (!seen[arr[i]]) {
+    seen[arr[i]] = true;
+    unique.push(arr[i]);
+  }
+
+}
+
+console.log(unique);
