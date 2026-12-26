@@ -20,3 +20,39 @@ for (let i = 0; i < numbers.length; i++) {
 }
 
 console.log(found);
+
+
+
+
+
+//Optimised Solution With Hashmap:
+//improved Time and space complexity Than brute force;
+
+const numbers = [7, 2, 11, 5, 3, 9];
+
+const target = 14;
+
+const seen = {};
+
+let found = false;
+
+for (let i = 0; i < numbers.length; i++) {
+
+  const current = numbers[i];
+
+  const complement = target - current;
+
+  if (seen[complement] !== undefined) {
+
+    found = true;
+
+    console.log(seen[complement], current);
+
+  }
+
+  seen[current] = current;
+
+}
+
+console.log(found);
+
