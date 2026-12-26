@@ -40,3 +40,47 @@ for (let i = 0; i < pairs.length; i++) {
 
 
 //NOTE : At first youll not understand the logic of the inner loop, but after you read the whole code and write the dryrun on paper youll understand it. the inner loop is checking if the current pair is already in uniquePairs, if it is we will set isDuplicate to true and break out of the inner loop. if it is not we will push the current pair into uniquePairs.
+
+
+
+
+
+
+//Optimized Solution: Hashmap 
+
+
+const numbers = [2, 4, 3, 5, 7, 8, 1, 8];
+
+const target = 9;
+
+const seen = {};
+const seenPairs = {};
+
+const uniquePairs = [];
+
+for (let i = 0; i < numbers.length; i++) {
+
+  const current = numbers[i];
+
+  const complement = target - current;
+
+  if (seen[complement] !== undefined) {
+
+    const pairKey =
+      `${Math.min(current, complement)},${Math.max(current, complement)}`;
+
+    if (seenPairs[pairKey] === undefined) {
+
+      uniquePairs.push([complement, current]);
+
+      seenPairs[pairKey] = true;
+
+    }
+
+  }
+
+  seen[current] = true;
+
+}
+
+console.log(uniquePairs);
