@@ -1,6 +1,7 @@
 // Day 22 – Valid Palindrome
 // Approach 1: Reverse Traversal
 
+
 const str = "madam";
 
 let reversed = "";
