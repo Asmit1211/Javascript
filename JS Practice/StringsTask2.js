@@ -1,3 +1,5 @@
+//Day 21: Strings Task 2: Reverse String Two Pointers 
+
 const str = "hello";
 
 const chars = [];
